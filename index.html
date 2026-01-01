@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>TRDiscord</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <section id="authSection">
+    <h2>Giriş / Kayıt</h2>
+    <input id="username" placeholder="Kullanıcı adı"/>
+    <input id="password" type="password" placeholder="Şifre"/>
+    <div class="auth-actions">
+      <button onclick="register()">Kayıt Ol</button>
+      <button onclick="login()">Giriş Yap</button>
+    </div>
+    <p id="authResult"></p>
+  </section>
+
+  <div id="app" class="hidden">
+    <header>
+      <h1>TRDiscord</h1>
+      <div class="profile">
+        <span id="profileNick">@kullanıcı</span>
+        <select id="statusSelect" onchange="changeStatus()">
+          <option value="Çevrimiçi">Çevrimiçi</option>
+          <option value="Rahatsız Etmeyin">Rahatsız Etmeyin</option>
+          <option value="Görünmez">Görünmez</option>
+        </select>
+        <button onclick="openSettings()">⚙ Ayarlar</button>
+      </div>
+    </header>
+    <main class="layout">
+      <aside class="left">
+        <section id="friendsSection">
+          <h2>Arkadaşlar</h2>
+          <ul id="friendsList"></ul>
+          <input id="newFriend" placeholder="Arkadaş adı"/>
+          <button onclick="addFriend()">Arkadaş Ekle</button>
+        </section>
+        <section id="serversSection">
+          <h2>Sunucular</h2>
+          <ul id="serversList"></ul>
+          <input id="newServer" placeholder="Sunucu adı"/>
+          <button onclick="createServer()">Sunucu Oluştur</button>
+        </section>
+      </aside>
+      <section class="right">
+        <section id="channelsSection" class="hidden">
+          <h2>Kanallar</h2>
+          <ul id="channelsList"></ul>
+          <input id="newChannel" placeholder="Kanal adı"/>
+          <button onclick="createChannel()">Kanal Oluştur</button>
+        </section>
+        <section id="chatSection" class="hidden">
+          <h2>Sohbet</h2>
+          <div id="messages" class="messages"></div>
+          <input id="messageInput" placeholder="Mesaj yaz..."/>
+          <button onclick="sendMessage()">Gönder</button>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="settingsSection" class="modal hidden">
+    <div class="modal-content">
+      <h3>Ayarlar</h3>
+      <select id="settingsStatus" onchange="applySettingsStatus()">
+        <option value="Çevrimiçi">Çevrimiçi</option>
+        <option value="Rahatsız Etmeyin">Rahatsız Etmeyin</option>
+        <option value="Görünmez">Görünmez</option>
+      </select>
+      <button class="danger" onclick="logout()">Çıkış Yap</button>
+      <button onclick="closeSettings()">Kapat</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
